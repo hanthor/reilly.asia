@@ -46,16 +46,16 @@ npm run deploy
 ## Project Structure
 
 ```
-├── client/                 # Frontend React application
+├── client/                 # Frontend React application (Vite root)
 │   ├── src/
-│   │   ├── components/     # React components
+│   │   ├── components/     # React components (infra/ holds the /infra page)
 │   │   ├── pages/          # Page components
-│   │   ├── lib/           # Utilities and API functions
-│   │   └── types/         # TypeScript type definitions
-│   └── public/            # Static assets
-├── shared/                # Shared schemas and types
-├── dist/                  # Production build output
-└── attached_assets/       # Source assets
+│   │   └── lib/            # Utilities and API functions
+│   └── public/             # Static assets
+├── worker/                 # Cloudflare Worker: redirects, /infra and /api handlers
+├── shared/                 # Schemas and types shared by client and worker
+├── scripts/                # ghstats.ts, run by the hourly snapshot workflow
+└── dist/public/            # Production build output (served by the ASSETS binding)
 ```
 
 ## Contact Integration

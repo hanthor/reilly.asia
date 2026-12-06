@@ -8,30 +8,21 @@ export default function ConsultingSection() {
             icon: Wrench,
             title: "Infrastructure Design",
             description: "Help figuring out what to build and how — from picking the right tools to sketching out an architecture that won't bite you later.",
-            features: ["System Architecture", "Capacity Planning", "Security Design"],
-            contactType: "consulting"
+            features: ["System Architecture", "Capacity Planning", "Security Design"]
         },
         {
             icon: BookOpen,
             title: "Training & Education",
             description: "Workshops and docs to get your team up to speed on whatever we're working on together.",
-            features: ["Custom Workshops", "Documentation", "Best Practices"],
-            contactType: "consulting"
+            features: ["Workshops for your team", "Documentation", "A handover session at the end"]
         },
         {
             icon: Rocket,
             title: "Implementation Support",
             description: "Actually getting things running — deployment, tuning, and debugging when things inevitably go sideways.",
-            features: ["Deployment Assistance", "Performance Tuning", "Troubleshooting"],
-            contactType: "sysadmin"
+            features: ["Deployment Assistance", "Performance Tuning", "Troubleshooting"]
         }
     ];
-
-    const scrollToContact = (type: string) => {
-        window.dispatchEvent(new CustomEvent("contact:preselect", { detail: type }));
-        document.getElementById("contact")?.scrollIntoView();
-        window.history.replaceState(null, "", "#contact");
-    };
 
     return (
         <section id="consulting" className="py-16 bg-white dark:bg-background">
@@ -39,7 +30,7 @@ export default function ConsultingSection() {
                 <div className="text-center mb-12">
                     <h2 className="text-4xl font-heading font-bold text-earth-brown dark:text-earth-cream mb-4">Consulting Services</h2>
                     <p className="text-xl text-earth-brown/80 dark:text-earth-cream/80 max-w-3xl mx-auto">
-                        Available for freelance engagements — mostly working with U.S. clients remotely, but open to opportunities anywhere.
+                        Systems administration, infrastructure and training — mostly for U.S. clients, remotely.
                     </p>
                 </div>
 
@@ -65,11 +56,13 @@ export default function ConsultingSection() {
                                     ))}
                                 </ul>
                                 <Button
-                                    onClick={() => scrollToContact(service.contactType)}
+                                    asChild
                                     className="w-full bg-earth-rust hover:bg-earth-rust/90 text-earth-cream dark:bg-earth-orange dark:hover:bg-earth-orange/90 dark:text-earth-brown mt-auto group"
                                 >
-                                    Get in Touch<span className="sr-only"> about {service.title}</span>
-                                    <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                                    <a href="#contact">
+                                        Get in Touch<span className="sr-only"> about {service.title}</span>
+                                        <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                                    </a>
                                 </Button>
                             </CardContent>
                         </Card>

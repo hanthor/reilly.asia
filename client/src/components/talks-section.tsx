@@ -92,7 +92,7 @@ export default function TalksSection() {
                 <div className="text-center mb-12">
                     <h2 className="text-4xl font-heading font-bold text-earth-brown dark:text-earth-cream mb-4">Speaking & Events</h2>
                     <p className="text-xl text-earth-brown dark:text-earth-cream max-w-3xl mx-auto">
-                        Sharing knowledge and contributing to the global Open Source ecosystem
+                        Talks and workshops, 2024–2026.
                     </p>
                 </div>
 
@@ -103,6 +103,7 @@ export default function TalksSection() {
                             href={talk.url}
                             target="_blank"
                             rel="noopener noreferrer"
+                            aria-label={`${talk.title} — ${talk.event}, ${talk.date}`}
                             className="block group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                         >
                             <Card className="h-full hover:shadow-lg transition-shadow bg-earth-teal border-earth-teal/50 dark:border-earth-cream/10 group-hover:border-earth-orange">

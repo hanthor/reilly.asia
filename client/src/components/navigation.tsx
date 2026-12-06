@@ -18,9 +18,9 @@ const navigationLinks = [
 const linkClass =
   "rounded-sm text-earth-brown dark:text-earth-cream hover:text-earth-teal dark:hover:text-earth-orange transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const tunaClass =
-  "rounded-sm text-earth-rust dark:text-earth-orange hover:text-earth-teal dark:hover:text-earth-cream transition-colors font-bold flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "rounded-sm text-earth-brown dark:text-earth-cream hover:text-earth-teal dark:hover:text-earth-orange transition-colors font-medium flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const iconLinkClass =
-  "rounded-sm text-earth-brown dark:text-earth-cream hover:text-earth-teal dark:hover:text-earth-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "rounded-sm inline-flex items-center justify-center min-w-10 min-h-10 text-earth-brown dark:text-earth-cream hover:text-earth-teal dark:hover:text-earth-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);

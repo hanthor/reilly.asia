@@ -54,17 +54,13 @@ npm run deploy
 │   │   └── types/         # TypeScript type definitions
 │   └── public/            # Static assets
 ├── shared/                # Shared schemas and types
-├── dist/                  # Production build output
-└── attached_assets/       # Source assets
+├── worker/                # Cloudflare Worker entrypoint and /infra API
+└── dist/                  # Production build output
 ```
 
-## Contact Integration
+## Contact
 
-The contact form uses `mailto:` links to open the user's default email client with pre-filled content. This approach:
-- Requires no backend infrastructure
-- Works with any email provider
-- Maintains user privacy
-- Is compatible with static hosting
+The contact section links straight out — email, Matrix and LinkedIn. There is no form and no backend; messages go through the visitor's own mail or chat client.
 
 ## GitHub API Integration
 

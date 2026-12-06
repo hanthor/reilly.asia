@@ -17,7 +17,6 @@ tracks them.
 
 ## Now: make changes safe
 
-- Run typecheck, tests and build on pull requests (#49).
 - Fix the Workers Builds failure caused by Tailwind v4 / PostCSS (#57).
 - Enforce response security headers (#36, #80).
 - Bound upstream fetches in the handbook and GitHub proxies with timeouts (#168).

@@ -82,7 +82,7 @@ export default function ProjectsSection() {
                           href={project.website}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="rounded-sm text-earth-teal dark:text-earth-cream hover:text-earth-rust dark:hover:text-earth-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className="rounded-sm inline-flex items-center justify-center min-w-10 min-h-10 text-earth-teal dark:text-earth-cream hover:text-earth-rust dark:hover:text-earth-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           aria-label={`Visit ${project.name} website`}
                         >
                           <ExternalLink className="w-5 h-5" aria-hidden="true" />
@@ -92,7 +92,7 @@ export default function ProjectsSection() {
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-sm text-earth-teal dark:text-earth-cream hover:text-earth-rust dark:hover:text-earth-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="rounded-sm inline-flex items-center justify-center min-w-10 min-h-10 text-earth-teal dark:text-earth-cream hover:text-earth-rust dark:hover:text-earth-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         aria-label={`View ${project.name} on GitHub`}
                       >
                         <Github className="w-5 h-5" aria-hidden="true" />

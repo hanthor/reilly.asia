@@ -20,7 +20,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     name: "Hive",
     repoId: "hivecommons/hive",
-    description: "AI agent orchestration for open source: a supervised fleet of agents that triage, fix, review and ship across a project's repos, with guardrails that scale from advisory to full autonomy. I'm one of its maintainers.",
+    description: "AI agent orchestration for open source: a fleet of agents that triage, fix, review and ship across a project's repos, supervised by human maintainers. I'm one of its maintainers.",
     language: "Go",
     tags: ["AI Agents", "Kubernetes", "Go", "DevOps"],
     url: "https://github.com/hivecommons/hive",
@@ -66,7 +66,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     name: "tunaOS",
     repoId: "tuna-os/tunaos",
-    description: "A cloud-native immutable desktop OS for enterprise Linux, built on bootc. Offers atomic updates and versions based on both AlmaLinux and Fedora.",
+    description: "An immutable desktop OS built on bootc, with atomic updates. Variants are based on AlmaLinux and Fedora. I am its creator and lead developer.",
     language: "Shell",
     tags: ["bootc", "AlmaLinux", "Fedora", "Immutable"],
     url: "https://github.com/tuna-os/tunaos",

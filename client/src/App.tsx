@@ -8,11 +8,19 @@ import { STATS_HOST } from "@shared/ghstats";
 const Infra = lazy(() => import("@/pages/infra"));
 const GhStats = lazy(() => import("@/pages/ghstats"));
 
+function Loading() {
+  return (
+    <div role="status" className="min-h-screen flex items-center justify-center">
+      <p>Loading…</p>
+    </div>
+  );
+}
+
 function Router() {
   // stats.tunaos.org is the same Worker: every path is the org stats page.
   if (typeof window !== "undefined" && window.location.hostname === STATS_HOST) {
     return (
-      <Suspense fallback={null}>
+      <Suspense fallback={<Loading />}>
         <GhStats />
       </Suspense>
     );
@@ -21,12 +29,12 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/infra">
-        <Suspense fallback={null}>
+        <Suspense fallback={<Loading />}>
           <Infra />
         </Suspense>
       </Route>
       <Route path="/ghstats">
-        <Suspense fallback={null}>
+        <Suspense fallback={<Loading />}>
           <GhStats />
         </Suspense>
       </Route>

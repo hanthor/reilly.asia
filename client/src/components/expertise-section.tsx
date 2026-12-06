@@ -35,7 +35,7 @@ export default function ExpertiseSection() {
       icon: Settings,
       title: "Systems Administration",
       description: <>
-        Linux and Windows servers, automation, networking, virtualization — the usual sysadmin toolkit. Been doing this since 2015.
+        Linux and Windows servers, automation, networking, virtualization — the usual sysadmin toolkit, and what my paid work has mostly been: six years as the IT person for a research centre at Ohio State, then support and technical account management at Element. Been doing this since 2015.
       </>,
       tags: [
         { name: "Linux" },

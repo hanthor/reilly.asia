@@ -24,6 +24,39 @@ export default function ExperienceSection() {
       forceLightText: true,
     },
     {
+      company: "IndiaFOSS (FOSS United)",
+      title: "Co-Chair",
+      date: "2025 - 2026",
+      description: "Co-chair of IndiaFOSS, the FOSS United conference — organising the conference in 2025 and 2026.",
+      tags: ["FOSS", "Conference", "Community", "Volunteer"],
+      url: "https://fossunited.org/",
+      logo: "/FOSSUnitedLucknow.jpg",
+      primaryColor: "#191919",
+      forceLightText: true,
+    },
+    {
+      company: "TunaOS",
+      title: "Maintainer",
+      date: "",
+      description: "Maintainer of TunaOS, the immutable desktop OS built on bootc.",
+      tags: ["bootc", "Linux", "Maintainer"],
+      url: "https://tunaos.org",
+      logo: "/tunaos.webp",
+      primaryColor: null,
+      forceLightText: false,
+    },
+    {
+      company: "Project Bluefin",
+      title: "Maintainer",
+      date: "",
+      description: "Maintainer of Project Bluefin, a desktop OS built on bootc.",
+      tags: ["bootc", "Linux", "Maintainer"],
+      url: "https://projectbluefin.io/",
+      logo: "/ublue-os.png",
+      primaryColor: null,
+      forceLightText: false,
+    },
+    {
       company: "AlmaLinux",
       title: "Co-Chair (Atomic SIG)",
       date: "May 2025 - Present",
@@ -38,7 +71,7 @@ export default function ExperienceSection() {
       company: "FOSS United Foundation",
       title: "Volunteer",
       date: "June 2024 - Present",
-      description: "Volunteering for FOSS United, a non-profit organization promoting and strengthening the Free and Open Source Software ecosystem in India.",
+      description: "Organiser and speaker at FOSS United Lucknow meetups.",
       tags: ["FOSS", "Community", "Volunteer"],
       url: "https://fossunited.org/",
       logo: "/FOSSUnitedLucknow.jpg",
@@ -48,8 +81,8 @@ export default function ExperienceSection() {
     {
       company: "James Reilly Consulting",
       title: "Consultant",
-      date: "September 2021 - Present",
-      description: "Consulting on setup, maintenance, and architecting of primarily FOSS solutions. Currently managing a Moodle site for The Redwoods Group.",
+      date: "September 2021 - December 2025",
+      description: "Systems administration and DevOps consulting for a few clients, mostly on FOSS solutions. For the main client, The Redwoods Group (part of Crum & Forster insurance), I ran their Moodle LMS.",
       tags: ["Consulting", "FOSS", "Moodle", "Solution Architecture"],
       url: "#contact",
       logo: null, // No specific logo provided, will use Briefcase icon
@@ -82,8 +115,8 @@ export default function ExperienceSection() {
       company: "The Ohio State University",
       title: "System Specialist",
       date: "November 2015 - October 2021",
-      description: "Windows/Linux server administration, desktop support, and primary IT support contact for the Center on Education and Training for Employment (CETE).",
-      tags: ["Linux", "Windows", "Desktop Support", "SCCM", "JAMF"],
+      description: "The IT person for the Center on Education and Training for Employment (CETE), a vocational education research centre. Managed the iPads used in workshops, technology acquisitions (computers and servers), and the centre's servers, using SCCM, MDM and Jamf.",
+      tags: ["Linux", "Windows", "Desktop Support", "SCCM", "MDM", "JAMF"],
       url: "https://cete.osu.edu/",
       logo: "/OSU.jpg",
       primaryColor: "#8b4949",
@@ -130,9 +163,11 @@ export default function ExperienceSection() {
                       <a href={job.url} {...(job.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="hover:underline underline-offset-2">{job.company}</a>
                     </h3>
                   </div>
-                  <Badge variant="secondary" className={`whitespace-nowrap bg-transparent hover:bg-transparent border border-current ${textClass}`}>
-                    {job.date}
-                  </Badge>
+                  {job.date && (
+                    <Badge variant="secondary" className={`whitespace-nowrap bg-transparent hover:bg-transparent border border-current ${textClass}`}>
+                      {job.date}
+                    </Badge>
+                  )}
                 </div>
                 <p className="text-lg font-semibold mb-2">{job.title}</p>
                 <p className="mb-4">{job.description}</p>

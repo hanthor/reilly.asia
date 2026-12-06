@@ -12,7 +12,7 @@ export interface SocialLink {
 export const GITHUB_URL = "https://github.com/hanthor";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/jreilly112/";
 export const MATRIX_URL = "https://matrix.to/#/@james:reilly.asia";
-export const WEBSITE_URL = "http://reilly.asia";
+export const WEBSITE_URL = "https://reilly.asia";
 export const TUNAOS_URL = "https://tunaos.org";
 
 export const socialLinks: SocialLink[] = [

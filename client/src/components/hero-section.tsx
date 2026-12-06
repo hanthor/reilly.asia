@@ -30,20 +30,14 @@ export default function HeroSection() {
 
             <p className="text-lg sm:text-xl text-earth-cream mb-4 leading-relaxed max-w-3xl">
               I'm a freelance <strong>IT systems administration consultant</strong>, based
-              in India and working mostly with clients in the U.S. — open to opportunities anywhere.
-              Looking for help with infrastructure, automation, or training?{" "}
-              <strong>I'm available for consulting.</strong>
+              in India and working mostly with clients in the U.S.
             </p>
             <p className="text-lg sm:text-xl text-earth-cream mb-8 leading-relaxed max-w-3xl">
-              Alongside consulting, I'm active in <strong>open source advocacy</strong>, focused right now
-              on <strong>bootable containers</strong> — immutable OS images built with OCI and deployed via
-              bootc. I'm the creator and lead developer of{" "}
+              Alongside consulting, I'm active in <strong>open source</strong>, focused right now
+              on <strong>bootable containers</strong>. I'm the creator and lead developer of{" "}
               <a href="https://tunaos.org" target="_blank" rel="noopener noreferrer" className={inlineLink}>
                 TunaOS
-              </a>, a cloud-native desktop system — see{" "}
-              <a href="https://tunaos.org/variants" target="_blank" rel="noopener noreferrer" className={inlineLink}>
-                the TunaOS variant landscape
-              </a>.
+              </a>, an immutable desktop OS built on bootc.
             </p>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start">

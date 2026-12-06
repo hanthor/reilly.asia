@@ -19,7 +19,7 @@ export default function Footer() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-sm text-earth-cream hover:text-earth-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-earth-orange"
+                className="rounded-sm inline-flex items-center justify-center min-w-10 min-h-10 text-earth-cream hover:text-earth-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-earth-orange"
                 aria-label={label}
               >
                 <Icon size={20} aria-hidden="true" />

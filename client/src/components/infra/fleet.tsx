@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { formatAgo } from "@/lib/infra-format";
+import { FACT_HOSTS, type FleetFacts } from "@shared/fleet";
 import {
-  FACT_HOSTS,
   applyState,
   formatMemory,
   formatModel,
@@ -11,8 +11,7 @@ import {
   shortCpu,
   summarizeFleet,
   type ApplyState,
-  type FleetFacts,
-} from "@shared/fleet";
+} from "./fleet-format";
 import { cn } from "@/lib/utils";
 import { CLUSTER_NODES, FLEET, RETIRED_NOTE, handbook, hostAnchor, type Host, type HostGroup } from "./data";
 import { Section } from "./section";

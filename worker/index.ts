@@ -109,8 +109,29 @@ async function landing(request: Request, env: Env): Promise<Response> {
   return new Response(res.body, { status: res.status, headers });
 }
 
-export default {
-  async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
+// Mirrors the /* block in client/public/_headers. That file covers only static
+// assets; Worker-generated responses (redirects, API, handbook proxy) need it too.
+const CSP_REPORT_ONLY =
+  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+const BASELINE_HEADERS: Record<string, string> = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  "Strict-Transport-Security": "max-age=31536000",
+  "Content-Security-Policy-Report-Only": CSP_REPORT_ONLY,
+};
+
+/** Add baseline headers the response does not already set. */
+function withBaselineHeaders(res: Response): Response {
+  const headers = new Headers(res.headers);
+  for (const [name, value] of Object.entries(BASELINE_HEADERS)) {
+    if (!headers.has(name)) headers.set(name, value);
+  }
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
+async function dispatch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(request.url);
     const canonical = canonicalRedirect(url, visitorScheme(request.headers.get("cf-visitor")));
     if (canonical) return Response.redirect(canonical, 301);
@@ -161,5 +182,10 @@ export default {
           headers: { "Content-Type": "application/json; charset=utf-8" },
         });
     }
+}
+
+export default {
+  async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
+    return withBaselineHeaders(await dispatch(request, env, ctx));
   },
 };

@@ -28,6 +28,7 @@ interface Ctx {
   waitUntil(promise: Promise<unknown>): void;
 }
 
+export const HANDBOOK_TIMEOUT_MS = 10_000;
 const STATUS_TTL = 60;
 const ACTIVITY_TTL = 3600;
 const ACTIVITY_EMPTY_TTL = 300;
@@ -41,12 +42,23 @@ function methodNotAllowed(): Response {
 }
 
 async function proxyHandbook(request: Request, upstream: string): Promise<Response> {
-  const res = await fetch(upstream, {
-    method: request.method,
-    headers: { "User-Agent": "reilly.asia-infra-proxy" },
-    cf: { cacheTtl: 300, cacheEverything: true },
-    redirect: "manual",
-  });
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), HANDBOOK_TIMEOUT_MS);
+  let res: Response;
+  try {
+    res = await fetch(upstream, {
+      method: request.method,
+      headers: { "User-Agent": "reilly.asia-infra-proxy" },
+      cf: { cacheTtl: 300, cacheEverything: true },
+      redirect: "manual",
+      signal: controller.signal,
+    });
+  } catch (err) {
+    if (controller.signal.aborted) return new Response("Handbook upstream timed out", { status: 504 });
+    throw err;
+  } finally {
+    clearTimeout(timeoutId);
+  }
   const headers = new Headers(res.headers);
   const location = headers.get("Location");
   if (location) {

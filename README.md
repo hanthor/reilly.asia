@@ -15,6 +15,24 @@ npm run build
 npm run preview
 ```
 
+## Testing and Type Checking
+
+```bash
+# Type check client/, shared/ and worker/ (no emit)
+npm run check
+
+# Run tests with a coverage report
+npm run test
+
+# Run tests in watch mode while developing
+npm run test:watch
+
+# Run tests with the interactive Vitest UI
+npm run test:ui
+```
+
+Tests sit next to the code they cover, as `*.test.ts` files. See [CONTRIBUTING.md](./CONTRIBUTING.md#checks) for the checks a pull request should pass.
+
 ## Cloudflare Workers Deployment
 
 This project is deployed as a Cloudflare Worker with static asset binding. The Worker handles request routing, redirects (http → https, www handling), and the `/infra` API endpoint, while serving the static site through the asset binding.

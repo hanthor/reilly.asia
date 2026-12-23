@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "wrangler:dev": "wrangler dev",
+    "stats:fetch": "tsx scripts/fetch-github-stats.ts",
+    "prebuild": "npm run stats:fetch",
     "build": "vite build",
     "deploy": "wrangler deploy",
     "check": "tsc",

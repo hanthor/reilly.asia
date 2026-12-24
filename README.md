@@ -49,13 +49,15 @@ npm run deploy
 ├── client/                 # Frontend React application
 │   ├── src/
 │   │   ├── components/     # React components
-│   │   ├── pages/          # Page components
-│   │   ├── lib/           # Utilities and API functions
-│   │   └── types/         # TypeScript type definitions
-│   └── public/            # Static assets
-├── shared/                # Shared schemas and types
-├── worker/                # Cloudflare Worker entrypoint and /infra API
-└── dist/                  # Production build output
+│   │   │   ├── infra/      # Infra page sections
+│   │   │   └── ui/         # Shared UI primitives
+│   │   ├── lib/            # Utilities and API functions
+│   │   └── pages/          # Page components
+│   └── public/             # Static assets
+├── scripts/                # ghstats.ts, run hourly by GitHub Actions
+├── shared/                 # Shared schemas and types
+├── worker/                 # Cloudflare Worker entrypoint, routing and API handlers
+└── dist/public/            # Production build output (generated), served by the Worker
 ```
 
 ## Contact

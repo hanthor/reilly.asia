@@ -104,7 +104,7 @@ The contact section links straight out — email, Matrix and LinkedIn. There is 
 
 ## GitHub API Integration
 
-Star and fork counts on the project cards come from `generated/github-stats.json` (not committed). `npm run stats:fetch` writes it, using `GITHUB_TOKEN` if set, and lists any repo it could not fetch under `failures`. `npm run build` runs that step first; Vite itself only reads the file. Without the file, or when GitHub is unreachable, the site still builds and shows no counts. To build from the existing file with no network access, run `npx vite build`.
+Star and fork counts on the project cards come from `generated/github-stats.json` (not committed). `npm run stats:fetch` writes it, using `GITHUB_TOKEN` if set, and lists any repo it could not fetch under `failures`. `npm run build` runs that step first, through the `npm run prebuild` hook; Vite itself only reads the file. Without the file, or when GitHub is unreachable, the site still builds and shows no counts. To build from the existing file with no network access, run `npx vite build`.
 
 The portfolio uses GitHub's public API for live repository data. The `/ghstats` dashboard uses an hourly GitHub Actions snapshot published as the `ghstats-data` release asset.
 

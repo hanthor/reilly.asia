@@ -31,7 +31,9 @@ npm run dev
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the Vite dev server for the client |
-| `npm run build` | Build the client into `dist/public/` |
+| `npm run build` | Build the client into `dist/public/`; npm runs `npm run prebuild` first |
+| `npm run prebuild` | Hook that runs `npm run stats:fetch` before each build; no need to call it yourself |
+| `npm run stats:fetch` | Fetch the project cards' star and fork counts into `generated/github-stats.json` |
 | `npm run preview` | Serve the built client on port 3000, without the Worker |
 | `npm run wrangler:dev` | Run the Worker locally with the built client |
 | `npm run check` | Type-check `client/`, `shared/` and `worker/` with `tsc` |
@@ -97,9 +99,11 @@ The Worker's Deployments tab in the Cloudflare dashboard can do the same. A roll
 │   └── public/              # Static assets and _headers
 ├── shared/                  # Types, data and helpers used by client, worker and scripts
 ├── worker/                  # Cloudflare Worker: routing, redirects and API endpoints
-├── scripts/                 # GitHub stats snapshot script, run by GitHub Actions
+├── scripts/                 # GitHub stats: hourly snapshot (ghstats.ts), build-time counts (fetch-github-stats.ts)
+├── docs/                    # API reference for /infra
+├── .github/                 # CI and hourly GitHub stats workflows
 ├── wrangler.jsonc           # Worker, asset and domain configuration
-└── dist/public/             # Production build output (generated)
+└── dist/public/             # Production build output (generated), served by the Worker
 ```
 
 ### Architecture

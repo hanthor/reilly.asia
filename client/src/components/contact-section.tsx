@@ -1,10 +1,11 @@
-import { Mail, Linkedin, MessageSquare, LucideIcon } from "lucide-react";
+import { Mail, MessageSquare } from "lucide-react";
+import { LinkedinIcon, type IconComponent } from "@/components/brand-icons";
 import { LINKEDIN_URL, MATRIX_URL } from "@/lib/social-links";
 
 const CONTACT_EMAIL = "jreilly1821@gmail.com";
 
 interface ContactLink {
-  icon: LucideIcon;
+  icon: IconComponent;
   href: string;
   title: string;
   subtitle: string;
@@ -27,7 +28,7 @@ const contactLinks: ContactLink[] = [
     color: "text-earth-rust dark:text-earth-orange",
   },
   {
-    icon: Linkedin,
+    icon: LinkedinIcon,
     href: LINKEDIN_URL,
     title: "LinkedIn",
     subtitle: "Professional Network",

@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Star, GitFork, ExternalLink, Github } from "lucide-react";
+import { Star, GitFork, ExternalLink } from "lucide-react";
+import { GithubIcon } from "@/components/brand-icons";
 import { getRepoStats } from "@/lib/github-api";
 import { LinkedBadge } from "@/components/linked-badge";
 import {
@@ -36,7 +37,7 @@ export default function ProjectsSection() {
                       {project.logo ? (
                         <img src={project.logo} alt="" width={32} height={32} loading="lazy" className="w-8 h-8 rounded-full object-cover shrink-0" />
                       ) : (
-                        <Github className="w-5 h-5 text-earth-brown dark:text-earth-cream" />
+                        <GithubIcon className="w-5 h-5 text-earth-brown dark:text-earth-cream" />
                       )}
                       <h3 className="text-xl font-heading font-semibold text-earth-brown dark:text-earth-cream">{project.name}</h3>
                     </div>
@@ -95,7 +96,7 @@ export default function ProjectsSection() {
                         className="rounded-sm inline-flex items-center justify-center min-w-10 min-h-10 text-earth-teal dark:text-earth-cream hover:text-earth-rust dark:hover:text-earth-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         aria-label={`View ${project.name} on GitHub`}
                       >
-                        <Github className="w-5 h-5" aria-hidden="true" />
+                        <GithubIcon className="w-5 h-5" aria-hidden="true" />
                       </a>
                     </div>
                   </div>

@@ -1,7 +1,8 @@
-import { Github, Linkedin, MessageSquare, Globe, LucideIcon } from "lucide-react";
+import { MessageSquare, Globe } from "lucide-react";
+import { GithubIcon, LinkedinIcon, type IconComponent } from "@/components/brand-icons";
 
 export interface SocialLink {
-  icon: LucideIcon;
+  icon: IconComponent;
   href: string;
   label: string;
   title?: string;
@@ -17,7 +18,7 @@ export const TUNAOS_URL = "https://tunaos.org";
 
 export const socialLinks: SocialLink[] = [
   {
-    icon: Github,
+    icon: GithubIcon,
     href: GITHUB_URL,
     label: "GitHub",
     title: "GitHub",
@@ -25,7 +26,7 @@ export const socialLinks: SocialLink[] = [
     color: "text-earth-brown dark:text-earth-cream",
   },
   {
-    icon: Linkedin,
+    icon: LinkedinIcon,
     href: LINKEDIN_URL,
     label: "LinkedIn",
     title: "LinkedIn",

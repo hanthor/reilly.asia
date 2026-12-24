@@ -1,4 +1,5 @@
-import { Github, BookOpen } from "lucide-react";
+import { BookOpen } from "lucide-react";
+import { GithubIcon } from "@/components/brand-icons";
 import { summarize } from "@shared/infra";
 import { ciState, formatAgo, formatCount } from "@/lib/infra-format";
 import { cn } from "@/lib/utils";
@@ -131,7 +132,7 @@ export function InfraHero() {
               href={REPO_URL}
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-[color:var(--ix-line)] bg-[color:var(--ix-surface)] px-5 py-3 font-semibold hover:border-[color:var(--ix-ink)]"
             >
-              <Github className="h-4 w-4" aria-hidden="true" />
+              <GithubIcon className="h-4 w-4" aria-hidden="true" />
               Source on GitHub
             </a>
           </div>

@@ -62,6 +62,45 @@ describe("canonical redirects", () => {
   });
 });
 
+describe("CalDAV and CardDAV discovery", () => {
+  const targets = [
+    ["/.well-known/caldav", "https://id.reilly.asia/dav/cal"],
+    ["/.well-known/carddav", "https://id.reilly.asia/dav/card"],
+  ];
+  const cases = targets.flatMap(([path, location]) =>
+    ["GET", "PROPFIND", "OPTIONS"].flatMap((method) => [
+      [method, path, location],
+      [method, `${path}/`, location],
+    ]),
+  );
+
+  it.each(cases)("308s %s %s to %s", async (method, path, location) => {
+    const res = await get(`https://reilly.asia${path}`, { method });
+    expect(res.status).toBe(308);
+    expect(res.headers.get("Location")).toBe(location);
+    expect(res.headers.get("Cache-Control")).toBe("max-age=3600");
+    expect(assetsFetch).not.toHaveBeenCalled();
+  });
+
+  it("redirects before the canonical http and www redirects", async () => {
+    const res = await get("http://www.reilly.asia/.well-known/caldav", {
+      method: "PROPFIND",
+      headers: { "cf-visitor": '{"scheme":"http"}' },
+    });
+    expect(res.status).toBe(308);
+    expect(res.headers.get("Location")).toBe("https://id.reilly.asia/dav/cal");
+  });
+
+  it.each(["/.well-known/matrix/client", "/.well-known/caldav-other", "/.well-known/caldav/other"])(
+    "still passes %s to the assets",
+    async (path) => {
+      const res = await get(`https://reilly.asia${path}`);
+      expect(res.status).toBe(200);
+      expect(await res.text()).toBe(`asset:${path}`);
+    },
+  );
+});
+
 describe("static assets and method handling", () => {
   it("passes non-infra paths to the assets binding for any method", async () => {
     const res = await get("https://reilly.asia/assets/app.js", { method: "POST" });

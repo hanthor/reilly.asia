@@ -11,6 +11,7 @@
 //   /infra/api/fleet    → per-machine device facts from the fleet-facts branch,
 //                         sanitized, cached 10 min
 //   /infra/<other>      → 301 to /infra/handbook/<other> (pre-landing links)
+// /.well-known/caldav, /.well-known/carddav → 308 to id.reilly.asia
 // /api/ghstats[?scope=org] → GitHub stats snapshot + live events, cached 15 min
 // On stats.tunaos.org every page path serves the SPA, which renders the
 // tuna-os org stats; /api/ghstats and /assets/* work as on reilly.asia.
@@ -18,7 +19,7 @@
 import { buildActivity, buildFleet, buildStatus, activityIsEmpty, fleetIsEmpty, type ApiEnv } from "./api";
 import { buildGhStats, type GhStatsEnv } from "./ghstats-api";
 import { STATS_HOST, parseScope } from "../shared/ghstats";
-import { canonicalRedirect, classifyInfraPath, rewriteHandbookLocation, visitorScheme } from "./routes";
+import { canonicalRedirect, classifyInfraPath, davRedirect, rewriteHandbookLocation, visitorScheme } from "./routes";
 
 interface Env extends ApiEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -146,6 +147,10 @@ function withBaselineHeaders(res: Response): Response {
 
 async function dispatch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(request.url);
+    // First, for every method: DAV clients send PROPFIND and OPTIONS, and 308
+    // (unlike 301) tells them to keep the method.
+    const dav = davRedirect(url.pathname);
+    if (dav) return new Response(null, { status: 308, headers: { Location: dav, "Cache-Control": "max-age=3600" } });
     const canonical = canonicalRedirect(url, visitorScheme(request.headers.get("cf-visitor")));
     if (canonical) return Response.redirect(canonical, 301);
     if (url.hostname === STATS_HOST) {

@@ -110,7 +110,8 @@ The Worker's Deployments tab in the Cloudflare dashboard can do the same. A roll
 
 The Worker (`worker/index.ts`) runs first for every request on reilly.asia:
 
-- `http://` and `www.` requests redirect to `https://reilly.asia`.
+- `/.well-known/caldav` and `/.well-known/carddav` redirect (308) to the calendar and contacts server on `id.reilly.asia`.
+- Other `http://` and `www.` requests redirect to `https://reilly.asia`.
 - `/infra/api/status`, `/infra/api/activity` and `/infra/api/fleet` return cached JSON built from live endpoint probes, GitHub and the fleet's published facts.
 - `/api/ghstats` returns the latest GitHub stats snapshot plus recent events.
 - `/infra/handbook/*` proxies the handbook published on GitHub Pages from `hanthor/dotfiles`.

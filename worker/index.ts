@@ -35,18 +35,31 @@ const FLEET_TTL = 600;
 const GHSTATS_TTL = 900; // 15 minutes
 const GHSTATS_EMPTY_TTL = 60; // snapshot missing or GitHub slow: retry soon
 const FLEET_EMPTY_TTL = 60;
+const HANDBOOK_TIMEOUT_MS = 5000;
 
 function methodNotAllowed(): Response {
   return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
 }
 
 async function proxyHandbook(request: Request, upstream: string): Promise<Response> {
-  const res = await fetch(upstream, {
-    method: request.method,
-    headers: { "User-Agent": "reilly.asia-infra-proxy" },
-    cf: { cacheTtl: 300, cacheEverything: true },
-    redirect: "manual",
-  });
+  // Bounds the wait for response headers only; the body then streams through.
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), HANDBOOK_TIMEOUT_MS);
+  let res: Response;
+  try {
+    res = await fetch(upstream, {
+      method: request.method,
+      headers: { "User-Agent": "reilly.asia-infra-proxy" },
+      cf: { cacheTtl: 300, cacheEverything: true },
+      redirect: "manual",
+      signal: ctrl.signal,
+    });
+  } catch (err) {
+    if (!ctrl.signal.aborted) throw err;
+    return new Response("Gateway Timeout", { status: 504, headers: { "Cache-Control": "no-store" } });
+  } finally {
+    clearTimeout(timer);
+  }
   const headers = new Headers(res.headers);
   const location = headers.get("Location");
   if (location) {

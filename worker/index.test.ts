@@ -113,6 +113,51 @@ describe("handbook proxy", () => {
     expect(res.headers.get("Set-Cookie")).toBeNull();
     expect(res.headers.get("Cache-Control")).toBe("public, max-age=300");
   });
+
+  it("aborts a stalled upstream after 5s and answers an uncached 504", async () => {
+    vi.useFakeTimers();
+    try {
+      let signal: AbortSignal | null | undefined;
+      const upstream = vi.fn(
+        (_url: string, init?: RequestInit) =>
+          new Promise<Response>((_resolve, reject) => {
+            signal = init?.signal;
+            signal?.addEventListener("abort", () => reject(signal?.reason));
+          }),
+      );
+      vi.stubGlobal("fetch", upstream);
+      const pending = get("https://reilly.asia/infra/handbook/servers/aws/");
+      await vi.advanceTimersByTimeAsync(4999);
+      expect(signal?.aborted).toBe(false);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(signal?.aborted).toBe(true);
+      const res = await pending;
+      expect(res.status).toBe(504);
+      expect(res.headers.get("Cache-Control")).toBe("no-store");
+      expect(res.headers.get("X-Content-Type-Options")).toBe("nosniff");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("clears the deadline once upstream answers, so a slow body is not cut off", async () => {
+    vi.useFakeTimers();
+    try {
+      const upstream = vi.fn(async (_url: string, _init?: RequestInit) => new Response("page"));
+      vi.stubGlobal("fetch", upstream);
+      const res = await get("https://reilly.asia/infra/handbook/");
+      await vi.advanceTimersByTimeAsync(10_000);
+      expect(upstream.mock.calls[0][1]?.signal?.aborted).toBe(false);
+      expect(await res.text()).toBe("page");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not report other upstream failures as a timeout", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(new Error("connection refused"))));
+    await expect(get("https://reilly.asia/infra/handbook/")).rejects.toThrow("connection refused");
+  });
 });
 
 describe("cached JSON API", () => {

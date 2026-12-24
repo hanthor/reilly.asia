@@ -73,3 +73,14 @@ export function canonicalRedirect(url: URL, scheme: string | null): string | nul
   if (scheme !== "http" && url.hostname === CANONICAL_HOST) return null;
   return `https://${CANONICAL_HOST}${url.pathname}${url.search}`;
 }
+
+const DAV_REDIRECTS: Record<string, string> = {
+  "/.well-known/caldav": "https://id.reilly.asia/dav/cal",
+  "/.well-known/carddav": "https://id.reilly.asia/dav/card",
+};
+
+/** Calendar/contacts server for a discovery path (RFC 6764), with or without
+ *  a trailing slash; null for any other path. */
+export function davRedirect(pathname: string): string | null {
+  return DAV_REDIRECTS[pathname.replace(/\/$/, "")] ?? null;
+}

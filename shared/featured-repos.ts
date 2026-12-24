@@ -1,5 +1,5 @@
 // Repos whose star/fork counts appear on the Projects cards. The counts are
-// fetched once at build time (see vite.config.ts), not from visitors'
+// fetched before the build (see scripts/fetch-github-stats.ts), not from visitors'
 // browsers, so the page never hits GitHub's 60 req/h unauthenticated limit.
 export const featuredRepos = [
   "hivecommons/hive",

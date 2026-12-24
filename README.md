@@ -1,32 +1,59 @@
+# reilly.asia
+
+The source of [reilly.asia](https://reilly.asia), James Reilly's portfolio and infrastructure hub. It is a static React site served by a single Cloudflare Worker, with no database or application server.
+
+| Page | What it shows |
+| --- | --- |
+| `/` | Portfolio: experience, expertise, projects, talks, consulting and contact links |
+| `/infra` | Infrastructure overview: live endpoint health, repo automation activity and per-machine facts |
+| `/ghstats` | GitHub pull request statistics, also served for the `tuna-os` org at [stats.tunaos.org](https://stats.tunaos.org) |
+
+See [ROADMAP.md](./ROADMAP.md) for planned work and [CONTRIBUTING.md](./CONTRIBUTING.md) for how to propose a change.
+
+## Prerequisites
+
+- Node.js 22.22.2 or newer in the 22 line, or 24.15 or newer (required by Wrangler and jsdom; CI runs Node 22), with the npm that ships with it
+- For deployment only: a Cloudflare account that manages the domains in `wrangler.jsonc`
+
+No environment variables are needed for local development. `GITHUB_TOKEN` is optional and raises GitHub API rate limits: export it before `npm run build` for the star and fork counts fetched at build time, or set it as a Worker secret (`npx wrangler secret put GITHUB_TOKEN`) for the live API endpoints. Without counts the build still succeeds.
 
 ## Local Development
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
 npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
 ```
+
+`npm run dev` serves the client only, so the Worker's API endpoints are not available. To run the site with the Worker, see [Local Testing](#local-testing).
+
+### Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server for the client |
+| `npm run build` | Build the client into `dist/public/` |
+| `npm run preview` | Serve the built client on port 3000, without the Worker |
+| `npm run wrangler:dev` | Run the Worker locally with the built client |
+| `npm run check` | Type-check `client/`, `shared/` and `worker/` with `tsc` |
+| `npm run test` | Run the Vitest suite once, with coverage for `shared/` and `worker/` |
+| `npm run test:watch` | Re-run tests as files change |
+| `npm run test:ui` | Re-run tests as files change, in the Vitest browser UI |
+| `npm run deploy` | Deploy the Worker and the built client to Cloudflare |
+
+CI runs `npm run check` and `npm test` on every pull request. Tests sit next to the code they cover as `*.test.ts` or `*.test.tsx`; to run one file, use `npx vitest run worker/routes.test.ts`.
 
 ## Cloudflare Workers Deployment
 
-This project is deployed as a Cloudflare Worker with static asset binding. The Worker handles request routing, redirects (http → https, www handling), and the `/infra` API endpoint, while serving the static site through the asset binding.
+This project is deployed as a Cloudflare Worker with static asset binding. The Worker handles request routing, redirects (http → https, www handling), and the `/infra/api/*` and `/api/ghstats` endpoints, while serving the static site through the asset binding.
 
-### Prerequisites
-
-- Wrangler CLI: installed as a dev dependency by `npm install` (run it with `npx wrangler`)
-- Cloudflare account with the domain configured
+Wrangler, the Cloudflare CLI, is installed as a dev dependency by `npm install`; run it with `npx wrangler`.
 
 ### Local Testing
 
 ```bash
+# The Worker serves dist/public, so build first
+npm run build
+
 # Start local development server (mimics Worker environment)
 npm run wrangler:dev
 ```
@@ -60,17 +87,30 @@ The Worker's Deployments tab in the Cloudflare dashboard can do the same. A roll
 ## Project Structure
 
 ```
-├── client/                 # Frontend React application
+├── client/                  # Frontend React application (Vite root)
 │   ├── src/
-│   │   ├── components/     # React components
-│   │   ├── pages/          # Page components
-│   │   ├── lib/           # Utilities and API functions
-│   │   └── types/         # TypeScript type definitions
-│   └── public/            # Static assets
-├── shared/                # Shared schemas and types
-├── worker/                # Cloudflare Worker entrypoint and /infra API
-└── dist/                  # Production build output
+│   │   ├── components/      # Page sections and UI components
+│   │   │   ├── infra/       # Components for the /infra page
+│   │   │   └── ui/          # Shared UI primitives
+│   │   ├── lib/             # Utilities, project list and social links
+│   │   └── pages/           # One component per route
+│   └── public/              # Static assets and _headers
+├── shared/                  # Types, data and helpers used by client, worker and scripts
+├── worker/                  # Cloudflare Worker: routing, redirects and API endpoints
+├── scripts/                 # GitHub stats snapshot script, run by GitHub Actions
+├── wrangler.jsonc           # Worker, asset and domain configuration
+└── dist/public/             # Production build output (generated)
 ```
+
+### Architecture
+
+The Worker (`worker/index.ts`) runs first for every request on reilly.asia:
+
+- `http://` and `www.` requests redirect to `https://reilly.asia`.
+- `/infra/api/status`, `/infra/api/activity` and `/infra/api/fleet` return cached JSON built from live endpoint probes, GitHub and the fleet's published facts.
+- `/api/ghstats` returns the latest GitHub stats snapshot plus recent events.
+- `/infra/handbook/*` proxies the handbook published on GitHub Pages from `hanthor/dotfiles`.
+- Everything else comes from the static build in `dist/public/`, where the React app picks the page with [wouter](https://github.com/molefrog/wouter).
 
 ## Contact
 
@@ -89,7 +129,7 @@ The rest comes from GitHub or live probes:
 
 | Data | Source | Refreshed | If the source fails |
 | --- | --- | --- | --- |
-| Project star and fork counts | GitHub API, called by `vite.config.ts` | Each build | The card shows no counts |
+| Project star and fork counts | GitHub API, fetched by `scripts/fetch-github-stats.ts` | Each `npm run build` | The card shows no counts |
 | `/ghstats` snapshot | `ghstats-data` release asset | Hourly (org view: every 6 hours); Worker cache 15 min | The previous asset stays if the workflow fails; the page shows an error if the asset cannot be fetched |
 | `/ghstats` recent events | GitHub events API | Worker cache 15 min | Events recorded in the snapshot |
 | `/infra/api/status` | Probes of public endpoints; latest Hive release from the GitHub API | Worker cache 60 s | The endpoint is reported down; the release falls back to the `releases/latest` redirect |
@@ -100,6 +140,8 @@ The rest comes from GitHub or live probes:
 GitHub allows 60 unauthenticated API requests per hour per IP address, and Cloudflare's outbound addresses are shared, so the Worker can hit that limit without much traffic of its own. `GITHUB_TOKEN` is optional and raises it: set it as a build variable for the star and fork counts, and with `npx wrangler secret put GITHUB_TOKEN` for the Worker.
 
 ## GitHub API Integration
+
+Star and fork counts on the project cards come from `generated/github-stats.json` (not committed). `npm run stats:fetch` writes it, using `GITHUB_TOKEN` if set, and lists any repo it could not fetch under `failures`. `npm run build` runs that step first, through the `npm run prebuild` hook; Vite itself only reads the file. Without the file, or when GitHub is unreachable, the site still builds and shows no counts. To build from the existing file with no network access, run `npx vite build`.
 
 The `/ghstats` dashboard uses an hourly GitHub Actions snapshot published as the `ghstats-data` release asset.
 

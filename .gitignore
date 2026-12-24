@@ -4,3 +4,4 @@ dist
 vite.config.ts.*
 *.tar.gz
 .wrangler
+generated

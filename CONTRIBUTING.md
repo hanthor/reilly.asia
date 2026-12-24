@@ -4,12 +4,12 @@ Thanks for taking an interest. This guide covers the local setup, the checks a c
 
 ## Local setup
 
-Use Node.js 20 or newer (the scheduled `ghstats` workflow runs on Node 20).
+Use a Node.js version listed in the [README prerequisites](./README.md#prerequisites); CI runs Node 22.
 
 ```bash
 npm install
 npm run dev        # Vite dev server for the client
-npm run wrangler:dev  # Worker locally, closer to production routing
+npm run build && npm run wrangler:dev  # Worker locally, closer to production routing
 ```
 
 ## Checks

@@ -130,12 +130,12 @@ The rest comes from GitHub or live probes:
 | Data | Source | Refreshed | If the source fails |
 | --- | --- | --- | --- |
 | Project star and fork counts | GitHub API, fetched by `scripts/fetch-github-stats.ts` | Each `npm run build` | The card shows no counts |
-| `/ghstats` snapshot | `ghstats-data` release asset | Hourly (org view: every 6 hours); Worker cache 15 min | The previous asset stays if the workflow fails; the page shows an error if the asset cannot be fetched |
+| `/ghstats` snapshot | `ghstats-data` release asset | Hourly (org view: every 6 hours); Worker cache 15 min | The previous asset stays if the workflow fails; the page shows an error if the asset cannot be fetched; retried after 1 min |
 | `/ghstats` recent events | GitHub events API | Worker cache 15 min | Events recorded in the snapshot |
-| `/infra/api/status` | Probes of public endpoints; latest Hive release from the GitHub API | Worker cache 60 s | The endpoint is reported down; the release falls back to the `releases/latest` redirect |
+| `/infra/api/status` | Probes of public endpoints; latest Hive release from the GitHub API | Worker cache 60 s | The endpoint is reported down; the release falls back to the `releases/latest` redirect, then to `null` |
 | `/infra/api/activity` | GitHub API, `hanthor/dotfiles` | Worker cache 1 h | Missing values are `null`; retried after 5 min if all are |
 | `/infra/api/fleet` | `fleet-facts` branch of `hanthor/dotfiles` | Worker cache 10 min | That host is `null`; retried after 1 min if all are |
-| `/infra/handbook/` | GitHub Pages build of `hanthor/dotfiles` | Edge cache 5 min | The upstream error is passed through |
+| `/infra/handbook/` | GitHub Pages build of `hanthor/dotfiles` | Edge cache 5 min | Upstream error responses are passed through; no response within 5 s gives an uncached 504 |
 
 GitHub allows 60 unauthenticated API requests per hour per IP address, and Cloudflare's outbound addresses are shared, so the Worker can hit that limit without much traffic of its own. `GITHUB_TOKEN` is optional and raises it: set it as a build variable for the star and fork counts, and with `npx wrangler secret put GITHUB_TOKEN` for the Worker.
 

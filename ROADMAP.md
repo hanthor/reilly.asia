@@ -19,7 +19,6 @@ tracks them.
 
 - Fix the Workers Builds failure caused by Tailwind v4 / PostCSS (#57).
 - Enforce response security headers (#36, #80).
-- Bound upstream fetches in the handbook and GitHub proxies with timeouts (#168).
 - Keep dependency PRs flowing; document the major-upgrade policy (#154).
 
 ## Next: one source of truth

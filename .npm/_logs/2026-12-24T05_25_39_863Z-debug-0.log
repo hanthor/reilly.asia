@@ -1,0 +1,18 @@
+0 verbose cli /usr/bin/node-24 /usr/lib/node_modules_24/npm/bin/npm-cli.js
+1 info using npm@11.19.1
+2 info using node@v24.22.3
+3 silly config load:file:/usr/lib/node_modules_24/npm/npmrc
+4 silly config load:file:/workspace/.npmrc
+5 silly config load:file:/etc/npmrc
+6 verbose title npm exec vitest run client/src/components/infra/header.test.tsx
+7 verbose argv "exec" "--" "vitest" "run" "client/src/components/infra/header.test.tsx"
+8 verbose logfile logs-max:10 dir:/workspace/.npm/_logs/2026-12-24T05_25_39_863Z-
+9 verbose logfile /workspace/.npm/_logs/2026-12-24T05_25_39_863Z-debug-0.log
+10 silly logfile start cleaning logs, removing 1 files
+11 silly logfile done cleaning log files
+12 verbose cwd /workspace
+13 verbose os Linux 7.3.5-200.1.utah1.fc44.x86_64
+14 verbose node v24.22.3
+15 verbose npm  v11.19.1
+16 verbose exit 1
+17 verbose code 1

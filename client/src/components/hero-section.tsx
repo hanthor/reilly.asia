@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { GITHUB_URL, LINKEDIN_URL, MATRIX_URL } from "@/lib/social-links";
-import { Mail, Github, MapPin, Globe, MessageSquare, LinkedinIcon } from "lucide-react";
+import { Mail, MapPin, Globe, MessageSquare } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 
 const inlineLink =
   "underline underline-offset-2 font-semibold text-white hover:text-earth-orange transition-colors";
@@ -55,7 +56,7 @@ export default function HeroSection() {
               </Button>
               <Button asChild className={secondaryCta}>
                 <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-                  <Github className="mr-2 h-4 w-4" aria-hidden="true" />
+                  <GithubIcon className="mr-2 h-4 w-4" aria-hidden="true" />
                   GitHub
                 </a>
               </Button>

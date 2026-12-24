@@ -86,6 +86,8 @@ npm run deploy
 ├── shared/                  # Types, data and helpers used by client, worker and scripts
 ├── worker/                  # Cloudflare Worker: routing, redirects and API endpoints
 ├── scripts/                 # GitHub stats: hourly snapshot (ghstats.ts), build-time counts (fetch-github-stats.ts)
+├── docs/                    # API reference for /infra
+├── .github/                 # CI and hourly GitHub stats workflows
 ├── wrangler.jsonc           # Worker, asset and domain configuration
 └── dist/public/             # Production build output (generated), served by the Worker
 ```

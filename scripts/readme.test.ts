@@ -1,5 +1,6 @@
 // Keeps README.md honest: the scripts and paths it documents must exist.
 
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -34,6 +35,19 @@ describe("README", () => {
     // dist/ is build output, absent from a fresh checkout.
     const missing = paths.filter((p) => !p.startsWith("dist/") && !existsSync(path.join(root, p)));
     expect(missing).toEqual([]);
+  });
+
+  it("lists every tracked directory at each level the project structure expands", () => {
+    const paths = treePaths();
+    const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n");
+    const dirs = new Set(
+      files.flatMap((file) => [...file.matchAll(/\//g)].map((m) => file.slice(0, m.index + 1))),
+    );
+    // The root is always expanded; another directory is once a child of it is listed.
+    const parentOf = (p: string) => p.replace(/[^/]+\/?$/, "");
+    const expanded = new Set(["", ...paths.map(parentOf)]);
+    const omitted = [...dirs].filter((d) => expanded.has(parentOf(d)) && !paths.includes(d));
+    expect(omitted).toEqual([]);
   });
 });
 
